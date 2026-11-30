@@ -1,0 +1,57 @@
+name: Daily Python Practice
+
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-daily-challenge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate today's practice prompt
+        run: |
+          python - <<'PY'
+          from datetime import date
+          from pathlib import Path
+
+          challenges = [
+              ("Normalize whitespace", "Collapse repeated spaces and trim a sentence.", "normalize_text('  hello   world  ') == 'hello world'"),
+              ("Count word frequency", "Count words without regard to letter case.", "word_counts('Red blue red') == {'red': 2, 'blue': 1}"),
+              ("Find the second largest", "Return the second-largest distinct integer, handling short lists.", "second_largest([4, 1, 4, 3]) == 3"),
+              ("Validate a palindrome", "Ignore spaces, punctuation, and case when checking.", "is_palindrome('Never odd or even') is True"),
+              ("Merge sorted lists", "Merge two sorted lists without calling sorted().", "merge_sorted([1, 4], [2, 3]) == [1, 2, 3, 4]"),
+              ("Rotate a list", "Rotate a list right by k positions, including large k values.", "rotate([1, 2, 3, 4], 1) == [4, 1, 2, 3]"),
+              ("Balanced brackets", "Validate correctly nested parentheses, brackets, and braces.", "balanced('{[()]}') is True"),
+              ("Remove duplicates", "Preserve first occurrences and original order.", "unique_items([2, 1, 2, 3]) == [2, 1, 3]"),
+          ]
+
+          today = date.today()
+          title, task, example = challenges[today.toordinal() % len(challenges)]
+          output = Path("daily-practice") / f"{today.isoformat()}.md"
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(
+              f"# {today.isoformat()} — {title}\\n\\n"
+              f"## Challenge\\n{task}\\n\\n"
+              f"## Example\\n{example}\\n\\n"
+              "## Your work\\nImplement the function, add at least three tests, and note time and space complexity.\\n\\n"
+              "_Generated automatically by GitHub Actions. Complete the exercise to turn it into a learning record._\\n",
+              encoding="utf-8",
+          )
+          print(f"Prepared {output}")
+          PY
+      - name: Commit today's challenge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily-practice/
+          if git diff --cached --quiet; then
+            echo "No new challenge to commit."
+          else
+            git commit -m "Add daily Python practice challenge"
+            git push
+          fi
