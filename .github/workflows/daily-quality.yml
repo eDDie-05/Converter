@@ -1,6 +1,8 @@
 name: Daily Code Quality
 
 on:
+  push:
+    branches: [master]
   schedule:
     - cron: "35 6 * * *"
   workflow_dispatch:
