@@ -46,8 +46,10 @@ jobs:
           PY
       - name: Commit today's challenge
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # GitHub attributes contributions by the commit author email.
+          # This email was used on commits already linked to eDDie-05.
+          git config user.name "eDDie"
+          git config user.email "edynamite05@gmail.com"
           git add daily-practice/
           if git diff --cached --quiet; then
             echo "No new challenge to commit."
