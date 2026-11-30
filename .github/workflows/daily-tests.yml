@@ -1,6 +1,8 @@
 name: Daily Automated Tests
 
 on:
+  push:
+    branches: [master]
   schedule:
     - cron: "25 6 * * *"
   workflow_dispatch:
