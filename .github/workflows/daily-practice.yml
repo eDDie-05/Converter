@@ -35,11 +35,11 @@ jobs:
           output = Path("daily-practice") / f"{today.isoformat()}.md"
           output.parent.mkdir(parents=True, exist_ok=True)
           output.write_text(
-              f"# {today.isoformat()} — {title}\\n\\n"
-              f"## Challenge\\n{task}\\n\\n"
-              f"## Example\\n{example}\\n\\n"
-              "## Your work\\nImplement the function, add at least three tests, and note time and space complexity.\\n\\n"
-              "_Generated automatically by GitHub Actions. Complete the exercise to turn it into a learning record._\\n",
+              f"# {today.isoformat()} — {title}\n\n"
+              f"## Challenge\n{task}\n\n"
+              f"## Example\n{example}\n\n"
+              "## Your work\nImplement the function, add at least three tests, and note time and space complexity.\n\n"
+              "_Generated automatically by GitHub Actions. Complete the exercise to turn it into a learning record._\n",
               encoding="utf-8",
           )
           print(f"Prepared {output}")
